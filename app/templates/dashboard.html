@@ -1,4 +1,9 @@
 <h1>Hello, {{ current_user.name }}</h1>
+{% set p = current_user.profile %}
+{% if p %}
+    <p>{{ p.branch }}, year {{ p.year }}. {{ p.daily_hours }} hours a day.</p>
+{% endif %}
+<p><a href="{{ url_for('profile.edit') }}">Edit profile</a></p>
 <p>Your dashboard is ready.</p>
 <form method="POST" action="{{ url_for('auth.logout') }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

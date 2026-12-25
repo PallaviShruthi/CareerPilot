@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <title>CareerPilot</title>
 </head>
+    <p>
+        <a href="{{ url_for('auth.register') }}">Register</a> |
+        <a href="{{ url_for('auth.login') }}">Log in</a> |
+        <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+    </p>
 <body>
     <h1>Welcome to CareerPilot</h1>
     <p>Your AI-powered placement companion.</p>

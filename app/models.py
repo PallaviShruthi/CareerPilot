@@ -8,7 +8,20 @@ class User(UserMixin, db.Model):
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
     password_hash = db.Column(db.String(255), nullable=False)
-
+    profile = db.relationship("Profile", uselist=False, backref="user")
 @login_manager.user_loader
 def load_user(user_id):   # finds the logged-in user on each request
     return db.session.get(User, int(user_id))
+class Profile(db.Model):
+    __tablename__ = "profiles"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"),
+                        unique=True, nullable=False)
+    branch = db.Column(db.String(100), nullable=False)
+    year = db.Column(db.Integer, nullable=False)
+    cgpa = db.Column(db.Float, nullable=False)
+    daily_hours = db.Column(db.Float, nullable=False)
+    graduation_date = db.Column(db.Date, nullable=False)
+    pathway = db.Column(db.String(20), nullable=False)
+    target_role = db.Column(db.String(100))
