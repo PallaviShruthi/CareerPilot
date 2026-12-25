@@ -1,0 +1,6 @@
+<h1>Hello, {{ current_user.name }}</h1>
+<p>Your dashboard is ready.</p>
+<form method="POST" action="{{ url_for('auth.logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Log out</button>
+</form>
