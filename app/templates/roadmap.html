@@ -1,21 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<h1>Roadmap: {{ role }}</h1>
-<p id="progress">{{ completed }} of {{ total }} tasks done</p>
+<h1>Your roadmap</h1>
+<p class="text-muted">{{ role }}</p>
+<div class="alert alert-primary" id="progress">{{ completed }} of {{ total }} tasks done</div>
 
 {% for number, tasks in weeks.items() %}
-    <h3>Week {{ number }}</h3>
-    {% for task in tasks %}
-    <p><label>
-        <input type="checkbox" class="task" data-id="{{ task.id }}" {% if task.done %}checked{% endif %}>
-        {{ task.skill }}: {{ task.hours }} hours
-    </label></p>
-    {% endfor %}
+<div class="card mb-3">
+    <div class="card-header">Week {{ number }}</div>
+    <div class="card-body">
+        {% for task in tasks %}
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input task" id="task{{ task.id }}"
+                   data-id="{{ task.id }}" {% if task.done %}checked{% endif %}>
+            <label class="form-check-label" for="task{{ task.id }}">{{ task.skill }}: {{ task.hours }} hours</label>
+        </div>
+        {% endfor %}
+    </div>
+</div>
 {% endfor %}
 
 <form method="POST" action="{{ url_for('skills.rebuild') }}"
       onsubmit="return confirm('Rebuild? Your ticks will be cleared.')">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <button type="submit">Rebuild roadmap</button>
+    <button class="btn btn-outline-secondary" type="submit">Rebuild roadmap</button>
 </form>
-<p><a href="{{ url_for('main.dashboard') }}">Back to dashboard</a></p>
+{% endblock %}
+{% block scripts %}
 <script src="{{ url_for('static', filename='js/roadmap.js') }}"></script>
+{% endblock %}

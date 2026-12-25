@@ -1,16 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>CareerPilot</title>
-</head>
-    <p>
-        <a href="{{ url_for('auth.register') }}">Register</a> |
-        <a href="{{ url_for('auth.login') }}">Log in</a> |
-        <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
-    </p>
-<body>
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5">
     <h1>Welcome to CareerPilot</h1>
-    <p>Your AI-powered placement companion.</p>
-</body>
-</html>
+    <p class="lead">Your AI-powered placement companion.</p>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('auth.register') }}">Get started</a>
+</div>
+{% endblock %}

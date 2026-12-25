@@ -1,13 +1,17 @@
-<h1>Hello, {{ current_user.name }}</h1>
+{% extends "base.html" %}
+{% block content %}
 {% set p = current_user.profile %}
+<h1>Hello, {{ current_user.name }}</h1>
 {% if p %}
-    <p>{{ p.branch }}, year {{ p.year }}. {{ p.daily_hours }} hours a day.</p>
+    <p class="text-muted">{{ p.branch }}, year {{ p.year }}. {{ p.daily_hours }} hours a day.</p>
 {% endif %}
-<p><a href="{{ url_for('profile.edit') }}">Edit profile</a></p>
-<p>Your dashboard is ready.</p>
+<div class="list-group mb-4">
+    <a class="list-group-item list-group-item-action" href="{{ url_for('profile.edit') }}">Edit profile</a>
+    <a class="list-group-item list-group-item-action" href="{{ url_for('skills.assess') }}">Check my skills</a>
+    <a class="list-group-item list-group-item-action" href="{{ url_for('skills.roadmap') }}">View my roadmap</a>
+</div>
 <form method="POST" action="{{ url_for('auth.logout') }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <button type="submit">Log out</button>
+    <button class="btn btn-outline-danger" type="submit">Log out</button>
 </form>
-<p><a href="{{ url_for('skills.assess') }}">Check my skills</a></p>
-<p><a href="{{ url_for('skills.roadmap') }}">View my roadmap</a></p>
+{% endblock %}
