@@ -33,3 +33,12 @@ class UserSkill(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
     skill = db.Column(db.String(100), nullable=False)
     level = db.Column(db.Integer, nullable=False)
+class RoadmapTask(db.Model):
+    __tablename__ = "roadmap_tasks"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    week = db.Column(db.Integer, nullable=False)
+    skill = db.Column(db.String(100), nullable=False)
+    hours = db.Column(db.Float, nullable=False)
+    done = db.Column(db.Boolean, nullable=False, default=False)

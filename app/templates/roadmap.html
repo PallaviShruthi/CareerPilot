@@ -1,11 +1,21 @@
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <h1>Roadmap: {{ role }}</h1>
-<p>Total: {{ weeks|length }} weeks</p>
-{% for week in weeks %}
-    <h3>Week {{ loop.index }}</h3>
-    <ul>
-    {% for skill, hours in week %}
-        <li>{{ skill }}: {{ hours }} hours</li>
+<p id="progress">{{ completed }} of {{ total }} tasks done</p>
+
+{% for number, tasks in weeks.items() %}
+    <h3>Week {{ number }}</h3>
+    {% for task in tasks %}
+    <p><label>
+        <input type="checkbox" class="task" data-id="{{ task.id }}" {% if task.done %}checked{% endif %}>
+        {{ task.skill }}: {{ task.hours }} hours
+    </label></p>
     {% endfor %}
-    </ul>
 {% endfor %}
+
+<form method="POST" action="{{ url_for('skills.rebuild') }}"
+      onsubmit="return confirm('Rebuild? Your ticks will be cleared.')">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Rebuild roadmap</button>
+</form>
 <p><a href="{{ url_for('main.dashboard') }}">Back to dashboard</a></p>
+<script src="{{ url_for('static', filename='js/roadmap.js') }}"></script>

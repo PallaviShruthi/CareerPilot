@@ -18,6 +18,8 @@ def create_app():
     app.register_blueprint(profile)
     from app.skills import skills
     app.register_blueprint(skills)
+    from app.api import api
+    app.register_blueprint(api)
 
     from app import models
     with app.app_context():
