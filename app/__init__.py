@@ -16,6 +16,8 @@ def create_app():
     app.register_blueprint(auth)
     from app.profile import profile
     app.register_blueprint(profile)
+    from app.skills import skills
+    app.register_blueprint(skills)
 
     from app import models
     with app.app_context():

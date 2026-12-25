@@ -1,0 +1,28 @@
+<h1>Skill check: {{ role }}</h1>
+<p>0 = never studied, 3 = comfortable, 5 = very strong</p>
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% for name in required %}
+    {% set i = loop.index0 %}
+    <p>{{ name }}
+        <select name="skill_{{ i }}">
+            {% for n in range(6) %}
+            <option value="{{ n }}" {% if levels.get(name, 0) == n %}selected{% endif %}>{{ n }}</option>
+            {% endfor %}
+        </select>
+    </p>
+    {% endfor %}
+    <button type="submit">Find my gaps</button>
+</form>
+
+{% if gaps is not none %}
+    <h2>Learn in this order</h2>
+    <ol>
+    {% for g in gaps %}
+        <li>{{ g.skill }}: level {{ g.have }} → {{ g.need }} (priority {{ g.priority }})</li>
+    {% else %}
+        <li>You meet every requirement.</li>
+    {% endfor %}
+    </ol>
+{% endif %}
+<p><a href="{{ url_for('main.dashboard') }}">Back to dashboard</a></p>

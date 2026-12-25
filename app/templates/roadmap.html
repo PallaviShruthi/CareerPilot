@@ -1,0 +1,11 @@
+<h1>Roadmap: {{ role }}</h1>
+<p>Total: {{ weeks|length }} weeks</p>
+{% for week in weeks %}
+    <h3>Week {{ loop.index }}</h3>
+    <ul>
+    {% for skill, hours in week %}
+        <li>{{ skill }}: {{ hours }} hours</li>
+    {% endfor %}
+    </ul>
+{% endfor %}
+<p><a href="{{ url_for('main.dashboard') }}">Back to dashboard</a></p>

@@ -25,3 +25,11 @@ class Profile(db.Model):
     graduation_date = db.Column(db.Date, nullable=False)
     pathway = db.Column(db.String(20), nullable=False)
     target_role = db.Column(db.String(100))
+class UserSkill(db.Model):
+    __tablename__ = "user_skills"
+    __table_args__ = (db.UniqueConstraint("user_id", "skill"),)
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    skill = db.Column(db.String(100), nullable=False)
+    level = db.Column(db.Integer, nullable=False)
