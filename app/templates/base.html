@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,25 +8,34 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <nav class="navbar navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand" href="{{ url_for('main.home') }}">CareerPilot</a>
-            <div>
-            {% if current_user.is_authenticated %}
-                <a class="btn btn-light btn-sm" href="{{ url_for('main.dashboard') }}">Dashboard</a>
-            {% else %}
-                <a class="btn btn-outline-light btn-sm" href="{{ url_for('auth.login') }}">Log in</a>
-                <a class="btn btn-light btn-sm" href="{{ url_for('auth.register') }}">Register</a>
-            {% endif %}
-            </div>
-        </div>
-    </nav>
-    <main class="container page">
+<div class="shell">
+    <aside class="sidebar">
+        <a class="brand" href="{{ url_for('main.home') }}">✈ CareerPilot</a>
+        {% if current_user.is_authenticated %}
+            {% for endpoint, label in [
+                ("main.dashboard", "Dashboard"), ("mentor.chat", "AI mentor"),
+                ("skills.roadmap", "Roadmap"), ("skills.assess", "Skills"),
+                ("resume.analyze", "Resume"), ("interview.practice", "Interviews"),
+                ("applications.index", "Applications"), ("profile.edit", "Profile")] %}
+            <a class="side-link {% if request.endpoint == endpoint %}active{% endif %}"
+               href="{{ url_for(endpoint) }}">{{ label }}</a>
+            {% endfor %}
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="side-link">Log out</button>
+            </form>
+        {% else %}
+            <a class="side-link" href="{{ url_for('auth.login') }}">Log in</a>
+            <a class="side-link" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+    </aside>
+    <main class="page">
         {% for message in get_flashed_messages() %}
             <div class="alert alert-info">{{ message }}</div>
         {% endfor %}
         {% block content %}{% endblock %}
     </main>
-    {% block scripts %}{% endblock %}
+</div>
+{% block scripts %}{% endblock %}
 </body>
 </html>

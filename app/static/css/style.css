@@ -1,2 +1,18 @@
-body { background: #f5f7fb; }
-.page { max-width: 720px; padding-top: 2rem; padding-bottom: 3rem; }
+body { background: #0b1220; }
+.shell { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; background: #111a2e; padding: 1.5rem 1rem; flex-shrink: 0; }
+.brand { display: block; color: #2dd4bf; font-size: 1.3rem; font-weight: 700;
+         text-decoration: none; margin-bottom: 1.5rem; }
+.side-link { display: block; width: 100%; text-align: left; border: 0; background: none;
+             color: #cbd5e1; padding: .6rem .8rem; border-radius: 8px; text-decoration: none; }
+.side-link:hover, .side-link.active { background: #0f766e; color: #fff; }
+.page { flex: 1; max-width: 960px; padding: 2rem; }
+.card, .list-group-item { background: #111a2e; border-color: #1e293b; }
+.btn-primary { --bs-btn-bg: #0f766e; --bs-btn-border-color: #0f766e;
+               --bs-btn-hover-bg: #115e59; --bs-btn-hover-border-color: #115e59; }
+.card.bg-primary-subtle { background: #134e4a !important; }
+
+@media (max-width: 700px) {
+    .shell { flex-direction: column; }
+    .sidebar { width: 100%; }
+}
