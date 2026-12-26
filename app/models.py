@@ -42,3 +42,11 @@ class RoadmapTask(db.Model):
     skill = db.Column(db.String(100), nullable=False)
     hours = db.Column(db.Float, nullable=False)
     done = db.Column(db.Boolean, nullable=False, default=False)
+    
+class ChatMessage(db.Model):
+    __tablename__ = "chat_messages"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    role = db.Column(db.String(10), nullable=False)
+    content = db.Column(db.Text, nullable=False)

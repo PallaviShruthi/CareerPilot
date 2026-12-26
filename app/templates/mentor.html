@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>AI mentor</h1>
+{% for m in messages %}
+    <div class="card mb-2 {% if m.role == 'user' %}bg-primary-subtle{% endif %}">
+        <div class="card-body">
+            <b>{{ "You" if m.role == "user" else "CareerPilot" }}</b>
+            <div style="white-space: pre-wrap">{{ m.content }}</div>
+        </div>
+    </div>
+{% endfor %}
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <textarea class="form-control my-3" name="question" rows="3" maxlength="2000" required>{{ question }}</textarea>
+    <button class="btn btn-primary" type="submit">Ask</button>
+</form>
+{% endblock %}

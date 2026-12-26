@@ -23,6 +23,8 @@ def create_app():
     from app.resume import resume
     app.register_blueprint(resume)
     from app import models
+    from app.mentor import mentor
+    app.register_blueprint(mentor)
     with app.app_context():
         db.create_all()
 
