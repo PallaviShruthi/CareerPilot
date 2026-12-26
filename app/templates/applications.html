@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My applications</h1>
+<form method="POST" class="mb-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input class="form-control mb-2" name="company" placeholder="Company" maxlength="100" required>
+    <input class="form-control mb-2" name="role" placeholder="Role" maxlength="100" required>
+    <label class="form-label">Deadline (optional)</label>
+    <input class="form-control mb-2" type="date" name="deadline">
+    <button class="btn btn-primary" type="submit">Add</button>
+</form>
+
+{% for item in items %}
+<div class="card mb-2"><div class="card-body">
+    <h5>{{ item.company }}: {{ item.role }}</h5>
+    {% if item.deadline %}<p class="text-muted">Deadline: {{ item.deadline }}</p>{% endif %}
+    <form method="POST" action="{{ url_for('applications.update', app_id=item.id) }}" class="d-flex gap-2 mb-2">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <select class="form-select" name="status">
+            {% for s in statuses %}
+            <option {% if s == item.status %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+        <button class="btn btn-outline-primary">Update</button>
+    </form>
+    <form method="POST" action="{{ url_for('applications.delete', app_id=item.id) }}"
+          onsubmit="return confirm('Delete this application?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+    </form>
+</div></div>
+{% else %}
+    <p>No applications yet.</p>
+{% endfor %}
+{% endblock %}

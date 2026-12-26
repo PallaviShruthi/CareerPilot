@@ -27,6 +27,8 @@ def create_app():
     app.register_blueprint(mentor)
     from app.interview import interview
     app.register_blueprint(interview)
+    from app.applications import applications
+    app.register_blueprint(applications)
     
     
     with app.app_context():
