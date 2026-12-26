@@ -25,6 +25,10 @@ def create_app():
     from app import models
     from app.mentor import mentor
     app.register_blueprint(mentor)
+    from app.interview import interview
+    app.register_blueprint(interview)
+    
+    
     with app.app_context():
         db.create_all()
 

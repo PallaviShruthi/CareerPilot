@@ -1,0 +1,16 @@
+QUESTIONS = [
+    ("DBMS", "What is the difference between a primary key and a unique key?",
+     "Both enforce uniqueness. A table has one primary key, which cannot be NULL. It can have several unique keys, which can allow NULL."),
+    ("DBMS", "What does ACID mean?",
+     "Atomicity: all or nothing. Consistency: rules stay valid. Isolation: transactions don't interfere. Durability: committed data survives crashes."),
+    ("Operating systems", "How is a process different from a thread?",
+     "A process has its own address space. Threads share their process's memory but have their own stack and registers. Switching threads is usually cheaper."),
+    ("Operating systems", "What conditions are needed for a deadlock?",
+     "Mutual exclusion, hold and wait, no preemption and circular wait."),
+    ("OOP", "What is the difference between overloading and overriding?",
+     "Overloading: same name, different parameters, chosen at compile time. Overriding: a subclass redefines an inherited method, chosen at run time (virtual in C++)."),
+    ("Data structures", "When would you use a linked list instead of an array?",
+     "Arrays give O(1) access by index. Linked lists give O(1) insertion or deletion at a known position but O(n) access."),
+    ("Computer networks", "How does TCP differ from UDP?",
+     "TCP is connection-oriented, reliable and ordered. UDP is connectionless, has no delivery guarantee and has lower overhead."),
+]

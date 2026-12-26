@@ -50,3 +50,12 @@ class ChatMessage(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
     role = db.Column(db.String(10), nullable=False)
     content = db.Column(db.Text, nullable=False)
+    
+class InterviewAttempt(db.Model):
+    __tablename__ = "interview_attempts"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    question_id = db.Column(db.Integer, nullable=False)
+    answer = db.Column(db.Text, nullable=False)
+    feedback = db.Column(db.Text, nullable=False)

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mock interview</h1>
+<p class="text-muted">{{ topic }}</p>
+<h4>{{ question }}</h4>
+{% if attempt %}
+    <p><b>Your answer:</b> {{ attempt.answer }}</p>
+    <div class="alert alert-info" style="white-space: pre-wrap">{{ attempt.feedback }}</div>
+    <p><b>Key points:</b> {{ points }}</p>
+    <a class="btn btn-primary" href="{{ url_for('interview.practice') }}">Next question</a>
+{% else %}
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="question_id" value="{{ qid }}">
+        <textarea class="form-control mb-3" name="answer" rows="5" maxlength="2000" required>{{ answer }}</textarea>
+        <button class="btn btn-primary" type="submit">Submit answer</button>
+    </form>
+{% endif %}
+{% endblock %}
