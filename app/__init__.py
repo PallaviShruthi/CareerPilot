@@ -20,7 +20,8 @@ def create_app():
     app.register_blueprint(skills)
     from app.api import api
     app.register_blueprint(api)
-
+    from app.resume import resume
+    app.register_blueprint(resume)
     from app import models
     with app.app_context():
         db.create_all()

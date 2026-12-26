@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Resume analyzer</h1>
+<form method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input class="form-control mb-3" type="file" name="resume" accept=".pdf" required>
+    <textarea class="form-control mb-3" name="job_description" rows="8"
+              placeholder="Paste the job description" required>{{ job }}</textarea>
+    <button class="btn btn-primary" type="submit">Analyze</button>
+</form>
+{% if result %}
+    {% if result.score is none %}
+        <div class="alert alert-warning mt-3">No known skills found in this job description.</div>
+    {% else %}
+        <h2 class="mt-4">Keyword match: {{ result.score }}%</h2>
+        <p><b>Matched:</b> {{ result.matched|join(", ") or "None" }}</p>
+        <p><b>Missing:</b> {{ result.missing|join(", ") or "None" }}</p>
+    {% endif %}
+{% endif %}
+{% endblock %}
